@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, Button, Form, Input, message, Modal, Row, Col, Tag, Typography } from 'antd';
 import { saveAs } from 'file-saver';
 
@@ -18,9 +18,15 @@ const Dashboard = () => {
     };
 
     const loadBrokers = async () => {
-        const response = await fetch('/api/brokers');
-        const data = await response.json();
-        setBrokers(data);
+        try {
+            const response = await fetch('/api/brokers');
+            const data = await response.json();
+            setBrokers(data);
+        } catch (error) {
+            const localBrokersPath = path.join(__dirname, '../data/brokers.json');
+            const localBrokers = JSON.parse(fs.readFileSync(localBrokersPath, 'utf8'));
+            setBrokers(localBrokers);
+        }
     };
 
     const handleOptOut = async (brokerId) => {
@@ -37,6 +43,14 @@ const Dashboard = () => {
             message.warning('Manual action required.');
         } else {
             message.success('Opt-out successful!');
+            // Update the card status badge
+            const updatedBrokers = brokers.map(broker => {
+                if (broker.id === brokerId) {
+                    return { ...broker, status: result.status };
+                }
+                return broker;
+            });
+            setBrokers(updatedBrokers);
         }
     };
 
@@ -50,7 +64,7 @@ const Dashboard = () => {
         message.success('Step completed!');
     };
 
-    React.useEffect(() => {
+    useEffect(() => {
         loadBrokers();
     }, []);
 
@@ -90,7 +104,7 @@ const Dashboard = () => {
                             <Card title={broker.name} style={{ marginBottom: '10px' }}>
                                 <p>Type: {broker.type}</p>
                                 <p>Difficulty: {broker.difficulty}</p>
-                                <p>Status: <Tag color={broker.difficulty === 'Easy' ? 'green' : broker.difficulty === 'Medium' ? 'orange' : 'red'}>{broker.difficulty === 'Easy' ? 'Easy' : broker.difficulty === 'Medium' ? 'Medium' : 'Hard'}</Tag></p>
+                                <p>Status: <Tag color={broker.difficulty === 'Easy' ? 'green' : broker.difficulty === 'Medium' ? 'orange' : 'red'}>{broker.status || 'Pending'}</Tag></p>
                                 <Button type="primary" onClick={() => handleOptOut(broker.id)} size="large">
                                     Start Removal
                                 </Button>
