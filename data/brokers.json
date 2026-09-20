@@ -1,0 +1,26 @@
+[
+    {
+        "id": "whitepages",
+        "name": "Whitepages",
+        "optOutUrl": "https://www.whitepages.com/opt-out",
+        "type": "Phone",
+        "difficulty": "Easy",
+        "instructions": "Follow the on-screen instructions to opt out."
+    },
+    {
+        "id": "spokeo",
+        "name": "Spokeo",
+        "optOutUrl": "https://www.spokeo.com/opt-out",
+        "type": "Social Media",
+        "difficulty": "Medium",
+        "instructions": "Log in to your Spokeo account and follow the opt-out instructions."
+    },
+    {
+        "id": "fastpeoplesearch",
+        "name": "FastPeopleSearch",
+        "optOutUrl": "https://www.fastpeoplesearch.com/opt-out",
+        "type": "Social Media",
+        "difficulty": "Hard",
+        "instructions": "Log in to your FastPeopleSearch account and follow the opt-out instructions."
+    }
+]
