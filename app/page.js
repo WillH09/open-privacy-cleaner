@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { Card, Button, Form, Input, message } from 'antd';
 import { saveAs } from 'file-saver';
