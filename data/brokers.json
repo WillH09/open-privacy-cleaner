@@ -3,24 +3,46 @@
         "id": "whitepages",
         "name": "Whitepages",
         "optOutUrl": "https://www.whitepages.com/opt-out",
-        "type": "Phone",
+        "type": "automated",
         "difficulty": "Easy",
-        "instructions": "Follow the on-screen instructions to opt out."
+        "instructions": [
+            "Follow the on-screen instructions to opt out."
+        ]
     },
     {
         "id": "spokeo",
         "name": "Spokeo",
         "optOutUrl": "https://www.spokeo.com/opt-out",
-        "type": "Social Media",
+        "type": "manual",
         "difficulty": "Medium",
-        "instructions": "Log in to your Spokeo account and follow the opt-out instructions."
+        "instructions": [
+            "Log in to your Spokeo account.",
+            "Navigate to the privacy settings.",
+            "Find the opt-out option and follow the instructions."
+        ]
     },
     {
         "id": "fastpeoplesearch",
         "name": "FastPeopleSearch",
         "optOutUrl": "https://www.fastpeoplesearch.com/opt-out",
-        "type": "Social Media",
+        "type": "manual",
         "difficulty": "Hard",
-        "instructions": "Log in to your FastPeopleSearch account and follow the opt-out instructions."
+        "instructions": [
+            "Log in to your FastPeopleSearch account.",
+            "Navigate to the privacy settings.",
+            "Find the opt-out option and follow the instructions."
+        ]
+    },
+    {
+        "id": "radaris",
+        "name": "Radaris",
+        "optOutUrl": "https://www.radaris.com/opt-out",
+        "type": "manual",
+        "difficulty": "Medium",
+        "instructions": [
+            "Log in to your Radaris account.",
+            "Navigate to the privacy settings.",
+            "Find the opt-out option and follow the instructions."
+        ]
     }
 ]

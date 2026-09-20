@@ -1,12 +1,16 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Card, Button, Form, Input, message } from 'antd';
+import { Card, Button, Form, Input, message, Modal, Row, Col, Tag, Typography } from 'antd';
 import { saveAs } from 'file-saver';
+
+const { Title } = Typography;
 
 const Dashboard = () => {
     const [form] = Form.useForm();
     const [brokers, setBrokers] = useState([]);
+    const [visible, setVisible] = useState(false);
+    const [currentBroker, setCurrentBroker] = useState(null);
 
     const onFinish = (values) => {
         localStorage.setItem('userProfile', JSON.stringify(values));
@@ -36,12 +40,25 @@ const Dashboard = () => {
         }
     };
 
+    const handleOpenGuidedSteps = (broker) => {
+        setCurrentBroker(broker);
+        setVisible(true);
+    };
+
+    const handleMarkAsCompleted = () => {
+        setVisible(false);
+        message.success('Step completed!');
+    };
+
     React.useEffect(() => {
         loadBrokers();
     }, []);
 
     return (
         <div style={{ padding: '20px' }}>
+            <Card title="Open Privacy Cleaner" style={{ marginBottom: '20px' }}>
+                <Tag color="green">100% Local & Private</Tag>
+            </Card>
             <Card title="User Profile" style={{ marginBottom: '20px' }}>
                 <Form form={form} onFinish={onFinish}>
                     <Form.Item name="firstName" label="First Name" rules={[{ required: true }]}>
@@ -67,18 +84,28 @@ const Dashboard = () => {
                 </Form>
             </Card>
             <Card title="Brokers" style={{ marginBottom: '20px' }}>
-                {brokers.map((broker) => (
-                    <Card key={broker.id} title={broker.name} style={{ marginBottom: '10px' }}>
-                        <p>Type: {broker.type}</p>
-                        <p>Difficulty: {broker.difficulty}</p>
-                        <p>Instructions: {broker.instructions}</p>
-                        <Button type="primary" onClick={() => handleOptOut(broker.id)} size="large">
-                            Opt Out
-                        </Button>
-                    </Card>
-                ))}
+                <Row gutter={[16, 16]}>
+                    {brokers.map((broker) => (
+                        <Col key={broker.id} xs={24} sm={12} md={8} lg={6}>
+                            <Card title={broker.name} style={{ marginBottom: '10px' }}>
+                                <p>Type: {broker.type}</p>
+                                <p>Difficulty: {broker.difficulty}</p>
+                                <p>Status: <Tag color={broker.difficulty === 'Easy' ? 'green' : broker.difficulty === 'Medium' ? 'orange' : 'red'}>{broker.difficulty === 'Easy' ? 'Easy' : broker.difficulty === 'Medium' ? 'Medium' : 'Hard'}</Tag></p>
+                                <Button type="primary" onClick={() => handleOptOut(broker.id)} size="large">
+                                    Start Removal
+                                </Button>
+                                {broker.type === 'manual' && (
+                                    <Button type="link" onClick={() => handleOpenGuidedSteps(broker)} size="large">
+                                        Open Guided Steps
+                                    </Button>
+                                )}
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
             </Card>
             <Card title="Support This Project" style={{ marginBottom: '20px' }}>
+                <Title level={5}>Support This Project</Title>
                 <a href="https://github.com/sponsors/yourusername" target="_blank" rel="noopener noreferrer">
                     GitHub Sponsors
                 </a>
@@ -86,6 +113,28 @@ const Dashboard = () => {
                     Buy Me a Coffee
                 </a>
             </Card>
+            <Modal
+                title="Guided Steps"
+                visible={visible}
+                onCancel={() => setVisible(false)}
+                footer={[
+                    <Button key="back" onClick={() => setVisible(false)}>
+                        Cancel
+                    </Button>,
+                    <Button key="submit" type="primary" onClick={handleMarkAsCompleted}>
+                        Mark as Completed
+                    </Button>,
+                ]}
+            >
+                <ol>
+                    {currentBroker.instructions.map((step, index) => (
+                        <li key={index}>{step}</li>
+                    ))}
+                </ol>
+                <a href={currentBroker.optOutUrl} target="_blank" rel="noopener noreferrer">
+                    Go to {currentBroker.name} Opt-Out Page
+                </a>
+            </Modal>
         </div>
     );
 };
