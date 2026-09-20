@@ -21,7 +21,11 @@ const Dashboard = () => {
         try {
             const response = await fetch('/api/brokers');
             const data = await response.json();
-            setBrokers(data);
+            if (Array.isArray(data)) {
+                setBrokers(data);
+            } else {
+                message.error('Failed to load brokers');
+            }
         } catch (error) {
             message.error('Failed to load brokers');
         }
@@ -97,7 +101,7 @@ const Dashboard = () => {
             </Card>
             <Card title="Brokers" style={{ marginBottom: '20px' }}>
                 <Row gutter={[16, 16]}>
-                    {brokers.map((broker) => (
+                    {Array.isArray(brokers) && brokers.map((broker) => (
                         <Col key={broker.id} xs={24} sm={12} md={8} lg={6}>
                             <Card title={broker.name} style={{ marginBottom: '10px' }}>
                                 <p>Type: {broker.type}</p>
