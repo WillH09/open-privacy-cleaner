@@ -126,14 +126,18 @@ const Dashboard = () => {
                     </Button>,
                 ]}
             >
-                <ol>
-                    {currentBroker.instructions.map((step, index) => (
-                        <li key={index}>{step}</li>
-                    ))}
-                </ol>
-                <a href={currentBroker.optOutUrl} target="_blank" rel="noopener noreferrer">
-                    Go to {currentBroker.name} Opt-Out Page
-                </a>
+                {currentBroker && (
+                    <div>
+                        <ol>
+                            {currentBroker.instructions?.map((step, index) => (
+                                <li key={index}>{step}</li>
+                            ))}
+                        </ol>
+                        <a href={currentBroker.optOutUrl} target="_blank" rel="noopener noreferrer">
+                            Go to {currentBroker.name} Opt-Out Page
+                        </a>
+                    </div>
+                )}
             </Modal>
         </div>
     );
