@@ -23,9 +23,7 @@ const Dashboard = () => {
             const data = await response.json();
             setBrokers(data);
         } catch (error) {
-            const localBrokersPath = path.join(__dirname, '../data/brokers.json');
-            const localBrokers = JSON.parse(fs.readFileSync(localBrokersPath, 'utf8'));
-            setBrokers(localBrokers);
+            message.error('Failed to load brokers');
         }
     };
 

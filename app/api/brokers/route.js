@@ -1,16 +1,8 @@
-const express = require('express');
-const fs = require('fs');
-const path = require('path');
-const router = express.Router();
-
-router.get('/', (req, res) => {
+export async function GET() {
     try {
-        const brokersPath = path.join(__dirname, '../data/brokers.json');
-        const brokers = JSON.parse(fs.readFileSync(brokersPath, 'utf8'));
-        res.json(brokers);
+        const brokers = await import('../../data/brokers.json');
+        return Response.json(brokers.default);
     } catch (error) {
-        res.status(500).json({ error: 'Failed to load brokers' });
+        return Response.json({ error: 'Failed to load brokers' }, { status: 500 });
     }
-});
-
-module.exports = router;
+}
