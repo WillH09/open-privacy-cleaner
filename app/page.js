@@ -19,8 +19,8 @@ const Dashboard = () => {
 
     const loadBrokers = async () => {
         try {
-            const response = await fetch('/api/brokers');
-            const data = await response.json();
+            const res = await fetch('/api/brokers');
+            const data = await res.json();
             if (Array.isArray(data)) {
                 setBrokers(data);
             } else {
