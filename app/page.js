@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Card, Button, Form, Input, message, Modal, Row, Col, Tag, Typography, Space } from 'antd';
+import { Card, Button, Form, Input, message, Row, Col, Tag, Typography, Space } from 'antd';
 import { SearchOutlined, DownloadOutlined } from '@ant-design/icons';
 
 const { Title } = Typography;
@@ -9,8 +9,6 @@ const { Title } = Typography;
 const Dashboard = () => {
     const [form] = Form.useForm();
     const [brokers, setBrokers] = useState([]);
-    const [visible, setVisible] = useState(false);
-    const [currentBroker, setCurrentBroker] = useState(null);
 
     const onFinish = (values) => {
         localStorage.setItem('userProfile', JSON.stringify(values));
@@ -61,7 +59,7 @@ const Dashboard = () => {
         }
 
         const query = encodeURIComponent(`"${profile.firstName} ${profile.lastName}" "${profile.city || ''}"`);
-        const searchUrl = `https://www.google.com/search?q=${query}+site:whitepages.com+OR+site:fastpeoplesearch.com+OR+site:radaris.com+OR+site:thatsthem.com`;
+        const searchUrl = `https://www.google.com/search?q=${query}+site:whitepages.com+OR+site:fastpeoplesearch.com+OR+site:cyberbackgroundchecks.com`;
         window.open(searchUrl, '_blank');
     };
 
@@ -195,13 +193,14 @@ const Dashboard = () => {
                 </Row>
             </Card>
 
-            <Card title="Support This Project">
-                <Title level={5}>Support Open Privacy Cleaner</Title>
-                <a href="https://github.com/sponsors/yourusername" target="_blank" rel="noopener noreferrer" style={{ marginRight: '15px' }}>
-                    GitHub Sponsors
-                </a>
-                <a href="https://www.buymeacoffee.com/yourusername" target="_blank" rel="noopener noreferrer">
-                    Buy Me a Coffee
+            <Card title="Project Links">
+                <Title level={5}>Open Privacy Cleaner</Title>
+                <a 
+                    href="https://github.com/WillH09" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                >
+                    GitHub Profile (WillH09)
                 </a>
             </Card>
         </div>
