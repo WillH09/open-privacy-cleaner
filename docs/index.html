@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Privacy Cleaner demo v2</title>
+<style>
+:root{color-scheme:light;--navy:#1B2638;--slate:#4A5A73;--muted:#6B7686;--concrete:#9AA3AF;--fog:#EEF1F5;--white:#FFFFFF;--sky:#C9D1DC;--coral:#F26B4E;--coral-ink:#C2452A;--gold:#F4A93B;--line:#D6DBE2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--white);color:var(--navy);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.1;margin:0;font-weight:700}
+h1{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.5px}
+h2{font-size:clamp(22px,3vw,30px)}
+h3{font-size:21px}
+a{color:var(--coral-ink)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+header.hero{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(27,38,56,.92) 0%,rgba(27,38,56,.78) 40%,rgba(27,38,56,.15) 75%,rgba(27,38,56,0) 100%),url(denver.jpg) center 60%/cover no-repeat var(--navy);min-height:clamp(360px,42vw,520px);color:var(--white);padding-bottom:calc(clamp(28px,4vw,56px) + 20px)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1,.hero p,.hero .persona{text-shadow:0 1px 3px rgba(11,18,30,.6)}
+@media(max-width:780px){header.hero{background:linear-gradient(rgba(27,38,56,.8),rgba(27,38,56,.8)),url(denver.jpg) 65% 60%/cover no-repeat var(--navy)}}
+.hero .row{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.mono{width:56px;height:56px;flex-shrink:0;border-radius:10px;background:var(--navy);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;letter-spacing:-1px;color:var(--white)}
+.mono span{color:var(--coral)}
+.photo{width:64px;height:64px;flex-shrink:0;border-radius:10px;border:3px solid var(--gold);object-fit:cover;display:block}
+footer .photo{width:40px;height:40px;border-width:2px;border-radius:8px}
+.kicker{font-size:14px;color:var(--sky)}
+.kicker b{color:var(--white)}
+header p{font-size:18px;max-width:62ch;margin:14px 0 0;color:var(--sky)}
+.persona{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--white)}
+.persona b{font-weight:700}
+.small{font-size:13px;color:var(--sky)}
+.strip{position:absolute;left:0;right:0;bottom:0;height:20px;display:flex}
+.strip i{display:block;height:100%}
+
+.tour{background:var(--fog)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar .count{font-weight:700;font-size:17px;margin-right:auto;color:var(--navy)}
+button{font:700 16px Arial,Helvetica,sans-serif;min-height:44px;padding:0 20px;border-radius:6px;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer}
+button.go{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:24px;scrollbar-width:none;border-radius:10px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2.4vw,28px)}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.cap h3{margin-bottom:6px;color:var(--navy)}
+.cap h3::after{content:"";display:block;width:40px;height:3px;background:var(--gold);margin-top:10px}
+.cap p{margin:12px 0;color:var(--slate)}
+.cap .note{font-size:14px;color:var(--muted);background:var(--fog);padding:10px 12px;border-radius:6px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.dots button{min-height:0;width:12px;height:12px;padding:0;border-radius:50%;border:0;background:var(--concrete)}
+.dots button[aria-current=true]{background:var(--coral);width:28px;border-radius:6px}
+@media(max-width:780px){.slide{grid-template-columns:minmax(0,1fr)}}
+
+.listing{background:#fff;color:var(--navy);padding:22px;font-size:15px}
+.listing .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.listing .nm{font:700 24px Arial,Helvetica,sans-serif}
+.listing dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.listing dt{color:var(--muted)}.listing dd{margin:0}
+.blur{filter:blur(5px);user-select:none}
+.tag{display:inline-block;background:#FDE4DD;color:#8A2E19;font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px}
+pre{overflow-x:auto;margin:0;background:var(--navy);color:var(--sky);padding:18px;border-radius:6px;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.end{background:var(--navy);color:var(--white);padding:clamp(22px,4vw,40px);display:grid;gap:18px;align-content:center;min-height:300px}
+.end .big{font:700 clamp(24px,3.2vw,36px)/1.15 Arial,Helvetica,sans-serif}
+.end pre{background:#111A28}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:14px}
+
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:22px}
+.how div{border-top:3px solid var(--navy);padding-top:14px}
+.how h3{font-size:19px;margin-bottom:8px}
+.how p{margin:0;color:var(--slate)}
+footer.band{background:var(--navy);color:var(--sky);font-size:15px;display:flex}
+footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;width:100%}
+footer a{color:var(--gold)}
+footer .mono{width:36px;height:36px;font-size:14px;border-width:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="row">
+      <img class="photo" src="will.jpg" alt="Will Hace">
+      <div class="kicker">A project by <b>Will Hace</b> · Engineering student</div>
+    </div>
+    <h1>Open Privacy Cleaner: take your data back from people-search sites</h1>
+    <p>A two-minute walkthrough of a local, open-source tool that automates opting out of data broker sites like Whitepages. Every screenshot is from the real app running on a real computer.</p>
+    <div class="persona">
+      <span><b>Demo persona:</b> Jeffrey "The Dude" Lebowski</span>
+      <span>Venice, CA 90291</span>
+      <span>thedude@example.com</span>
+    </div>
+    <p class="small">A fictional character. The email and 555 phone number are reserved for fiction and reach no one.</p>
+  </div>
+  <div class="strip" aria-hidden="true"><i style="flex:8;background:var(--slate)"></i><i style="flex:1;background:var(--coral)"></i><i style="flex:1;background:var(--gold)"></i></div>
+</header>
+
+<section class="band tour" aria-label="Demo walkthrough">
+  <div class="wrap">
+    <div class="bar">
+      <span class="count" id="count" aria-live="polite">Step 1 of 11</span>
+      <button id="prev" type="button">Back</button>
+      <button id="next" type="button" class="go">Next</button>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Slides; use left and right arrow keys"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How this demo was captured, and kept safe</h2>
+    <div class="how">
+      <div><h3>Real app, real screenshots</h3><p>The app ran locally from its GitHub repo. A Playwright script drove Microsoft Edge through each scene and took the screenshots.</p></div>
+      <div><h3>No one's real data</h3><p>The exposure search was captured but never opened, because real people share the Dude's name. The removal button's server call was stubbed for scenes 7 and 8, so nothing ran against a live site there.</p></div>
+      <div><h3>Live site, nothing submitted</h3><p>The Whitepages scenes were recorded on the live site by repeating the app's automation steps. The script stopped after typing, so no search ran and no request was sent.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><img class="photo" src="will.jpg" alt=""><span>Open Privacy Cleaner by WillH09 · <a href="https://github.com/WillH09/open-privacy-cleaner">github.com/WillH09/open-privacy-cleaner</a></span></div>
+</footer>
+
+<script>
+{
+const slides = [
+  { title: "The problem", text: "People-search sites publish your name, city, age, phone number and relatives for anyone to find. Removing yourself means visiting each site and working through its opt-out process by hand.", note: "Illustration only. Not a real listing or a real site.", html: `<div class="shot listing"><div class="top"><span class="nm">Jeffrey Lebowski</span><span class="tag">Public listing</span></div><dl><dt>Lives in</dt><dd>Venice, CA 90291</dd><dt>Age</dt><dd>48</dd><dt>Phone</dt><dd>(310) 555-0199</dd><dt>Email</dt><dd>thedude@example.com</dd><dt>Relatives</dt><dd class="blur">Walter S., Donny K., Maude L.</dd><dt>Past addresses</dt><dd class="blur">3 more addresses on file</dd></dl></div>` },
+  { img: "shots/02-dashboard.png", alt: "Open Privacy Cleaner dashboard with a 100% Local and Private badge, a user profile form and data broker list", title: "Meet the tool", text: "Open Privacy Cleaner is a dashboard that runs on your own computer. Your details stay in your browser and never go to a third-party service." },
+  { img: "shots/03a-profile-filled.png", alt: "User profile form filled in with Jeffrey Lebowski, Venice, CA 90291, age 48, phone and email", title: "Enter your details once", text: "Fill in the profile one time. The tool reuses it for every broker, so you never retype your name and address." },
+  { img: "shots/03b-profile-saved.png", alt: "Profile saved confirmation message above the filled profile form", title: "Saved, locally", text: "Saving stores the profile in this browser's local storage. There's no account and no server copy." },
+  { img: "shots/04-exposure-click.png", alt: "Check My Web Exposure button highlighted in the dashboard header", title: "Check your exposure", text: "One click builds a search that finds your listings across the supported broker sites.", code: "\"Jeffrey Lebowski\" \"Venice\"\nsite:whitepages.com OR site:fastpeoplesearch.com\nOR site:cyberbackgroundchecks.com", note: "The search the button built for the Dude. It was not opened for this demo, because real people share the name." },
+  { img: "shots/05a-brokers.png", alt: "Data Brokers section with Whitepages, FastPeopleSearch and CyberBackgroundChecks cards, each marked automated", title: "Pick a data broker", text: "Each supported broker gets a card showing whether removal is automated, how hard it is and where it stands." },
+  { img: "shots/05b-start-click.png", alt: "Start Removal button on the Whitepages card highlighted", title: "Start a removal", text: "Click Start Removal and the tool launches a browser automation for that broker, using the saved profile." },
+  { img: "shots/05c-in-progress.png", alt: "Removal sequence initiated for whitepages message, Whitepages status now In Progress", title: "Track progress", text: "The card switches to In Progress, so you can see at a glance which brokers you've started on." },
+  { img: "shots/06a-whitepages-open.png", alt: "The live Whitepages opt-out page, step 1 of 5", title: "The automation takes over", text: "Behind the scenes, Playwright opens the broker's real opt-out page in a browser it controls." },
+  { img: "shots/06c-whitepages-filled.png", alt: "Whitepages people search box filled with Jeffrey Lebowski and 90291", title: "Typing it in for you", text: "It enters the profile into the site's search to find the listing to remove. That's the slow, repetitive part, done in seconds.", note: "The demo stops here: no search ran and nothing was submitted." },
+  { title: "Built with", text: "A small full-stack project focused on privacy by design and practical browser automation.", html: `<div class="shot end"><div class="big">Keep the backup. Brokers re-list people, so you can repeat removals any time.</div><pre>{"firstName":"Jeffrey","lastName":"Lebowski",\n "city":"Venice","state":"CA","zipCode":"90291", ...}</pre><div class="chips"><span>Next.js</span><span>React</span><span>Playwright</span><span>Ant Design</span><span>Tailwind CSS</span><span>REST APIs</span></div></div>`, note: "Export Backup saves the profile as privacy_profile_backup.json." }
+];
+
+const track = document.getElementById('track');
+const dots = document.getElementById('dots');
+const count = document.getElementById('count');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+track.innerHTML = slides.map((s, i) => `
+  <article class="slide" id="s${i}" aria-label="Step ${i + 1} of ${slides.length}: ${s.title}">
+    ${s.img ? `<div class="shot"><img src="${s.img}" alt="${s.alt}" loading="${i < 2 ? 'eager' : 'lazy'}"></div>` : s.html}
+    <div class="cap">
+      <h3>${s.title}</h3>
+      <p>${s.text}</p>
+      ${s.code ? `<pre>${s.code}</pre><p></p>` : ''}
+      ${s.note ? `<p class="note">${s.note}</p>` : ''}
+    </div>
+  </article>`).join('');
+dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="Go to step ${i + 1}: ${s.title}" data-i="${i}"></button>`).join('');
+
+let cur = 0;
+const els = [...track.children];
+const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); show(i); track.scrollTo({ left: els[i].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+const show = (i) => {
+  cur = i;
+  count.textContent = `Step ${i + 1} of ${slides.length}`;
+  prev.disabled = i === 0;
+  next.disabled = i === slides.length - 1;
+  [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === i));
+};
+const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && e.intersectionRatio > 0.6) show(els.indexOf(e.target)); }, { root: track, threshold: [0.6] });
+els.forEach((el) => io.observe(el));
+prev.addEventListener('click', () => go(cur - 1));
+next.addEventListener('click', () => go(cur + 1));
+dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+});
+show(0);
+}
+</script>
+</body>
+</html>
